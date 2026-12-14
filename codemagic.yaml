@@ -1,16 +1,39 @@
 workflows:
-  ios-compile-check:
-    name: 364 iOS compile check
-    max_build_duration: 30
+  ios-testflight:
+    name: 364 TestFlight Build
+    max_build_duration: 60
+
+    integrations:
+      app_store_connect: "364 Codemagic"
+
     environment:
       xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.zonesixtechnologies.app364
+
     scripts:
       - name: Generate Xcode project
         script: |
           command -v xcodegen >/dev/null || brew install xcodegen
           xcodegen generate
-      - name: Compile unsigned simulator app
+
+      - name: Configure Apple code signing
         script: |
-          xcodebuild -project App364.xcodeproj -scheme App364 -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          xcode-project use-profiles
+
+      - name: Build signed iPhone application
+        script: |
+          xcode-project build-ipa \
+            --project App364.xcodeproj \
+            --scheme App364
+
     artifacts:
-      - build/Build/Products/Debug-iphonesimulator/*.app
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
