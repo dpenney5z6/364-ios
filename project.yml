@@ -9,7 +9,7 @@ targets:
     sources: [Sources]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.app364
+        PRODUCT_BUNDLE_IDENTIFIER: com.zonesixtechnologies.app364
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: '364'
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
