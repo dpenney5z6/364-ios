@@ -1,0 +1,16 @@
+workflows:
+  ios-compile-check:
+    name: 364 iOS compile check
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Compile unsigned simulator app
+        script: |
+          xcodebuild -project App364.xcodeproj -scheme App364 -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedData build CODE_SIGNING_ALLOWED=NO build
+    artifacts:
+      - build/Build/Products/Debug-iphonesimulator/*.app
